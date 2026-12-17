@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Game frame mark</title>
+  <polygon points="60,6 106,33 106,87 60,114 14,87 14,33" fill="none" stroke="#4fc3f7" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="60,20 94,40 94,80 60,100 26,80 26,40" fill="#4fc3f7" fill-opacity="0.12"/>
+  <path d="M44 42 L36 42 L36 78 L44 78 M76 42 L84 42 L84 78 L76 78" fill="none" stroke="#e8edf5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="53,48 72,60 53,72" fill="#e8edf5"/>
+</svg>

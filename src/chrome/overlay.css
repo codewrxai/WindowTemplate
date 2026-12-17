@@ -1,0 +1,112 @@
+/* The React overlay: transparent and click-through, except its own controls. */
+.overlay, #overlay {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  z-index: 10002;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: transparent;
+  font-family: var(--sans, system-ui, sans-serif);
+}
+
+.overlay-bar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.overlay-button, .overlay-menu-item {
+  pointer-events: auto;
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  color: #e8edf5;
+  background: rgba(14, 17, 23, 0.72);
+  border: 1px solid rgba(79, 195, 247, 0.55);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.overlay-button:hover, .overlay-menu-item:hover {
+  background: rgba(79, 195, 247, 0.22);
+  border-color: #4fc3f7;
+}
+
+.overlay-button:focus-visible, .overlay-menu-item:focus-visible {
+  outline: 2px solid #4fc3f7;
+  outline-offset: 2px;
+}
+
+.overlay-score {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(232, 237, 245, 0.7);
+  background: rgba(14, 17, 23, 0.72);
+  border: 1px solid rgba(79, 195, 247, 0.35);
+}
+
+.overlay-score-value {
+  margin-left: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #4fc3f7;
+  font-variant-numeric: tabular-nums;
+}
+
+.overlay-answer {
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: #0e1117;
+  background: #4fc3f7;
+}
+
+.overlay-menu {
+  pointer-events: auto;
+  position: absolute;
+  top: 58px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 200px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(14, 17, 23, 0.88);
+  border: 1px solid rgba(79, 195, 247, 0.35);
+  animation: overlay-menu-in 0.16s ease-out;
+}
+
+.overlay-menu-title {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: rgba(232, 237, 245, 0.6);
+  margin-bottom: 2px;
+}
+
+.overlay-menu-item {
+  text-align: left;
+}
+
+.overlay-menu-home {
+  margin-top: 6px;
+}
+
+@keyframes overlay-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
