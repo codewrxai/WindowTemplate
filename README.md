@@ -114,6 +114,16 @@ The overlay (`src/chrome/overlay.tsx`) shows the score from `game:score`; **Ping
 the answer; the **Menu** posts `bridge:pointer-lock { wanted: false }` while it is open, so the game lets go of the
 pointer and the keyboard, and `{ wanted: true }` when it closes.
 
+## Multiplayer
+
+Multiplayer in this template is whatever networking the game in `game/` bundles. This template has no `server/` folder
+and no `npm run game-server`: the toolkit's networked game server, with its Fusion-style `NetworkRunner` sample, belongs
+to the BabylonJS (AppTemplate), three.js (ThreeTemplate) and Phaser (PhaserTemplate) starters. Player services —
+sign-in, saves, leaderboards, the shop and the room hand-over — still come from the Discord Game Client
+(`src/config/gameClient.ts`), which the game reaches through the bridge. A project made from this template before
+2026-12-20 may still list `build:server` and `game-server` scripts and `@codewrx/discord-game-server`: delete them;
+never recreate a `server/` folder.
+
 ## Layout
 
 | Path | What it is |

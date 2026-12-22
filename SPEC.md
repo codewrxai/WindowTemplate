@@ -50,6 +50,9 @@ delegates). One subsection per system._
   `bridge:hello` `{ protocol: 1, gameMode, auxiliaryData }`; then the queue flushes in order. Binary is transferred. A
   frame that loads and stays silent for 4 s is reported once (D15): the splash lifts, one console warning names the
   bridge script to include, the bus stays disconnected; a late `bridge:ready` still connects.
+- **Multiplayer:** multiplayer is the engine's own networking (whatever networking the game in `game/` bundles);
+  there is no `server/` folder or game server script, and player services (sign-in, saves, leaderboards, the shop,
+  the room hand-over) reach the game through the Discord Game Client over the bridge.
 
 ### Bridge — game side (`public/codewrx-bridge.js`)
 
@@ -115,6 +118,10 @@ relitigate settled choices. Append new entries; supersede rather than delete._
   of the bridge is one dependency-free script any HTML page can include. No companion engine.
 - **Hosted HMR (2026-12-09):** the `wss`/443 HMR client setting applies only on a hosted preview (`REPL_ID`, or
   `VITE_HOSTED_PREVIEW=on`).
+- **Platform networking (2026-12-20, owner):** the dead `build:server` / `game-server` scripts and the unused
+  `@codewrx/discord-game-server` were removed; multiplayer is the engine's own (plan `starter-game-server-setup`
+  D5). The toolkit's game server and its Fusion-style networked sample belong to the BabylonJS, three.js and
+  Phaser starters.
 
 ## Dependencies  _(current-state — replace/merge)_
 _Runtime and build dependencies with versions, and why each is here. Nothing new
