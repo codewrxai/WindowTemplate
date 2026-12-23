@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { platformLogo, PLATFORM_NAME } from "./loading";
+import { platformLogo, spinnerLogo, PLATFORM_NAME } from "./loading";
 import GameManager from "../window/globals";
 import { BridgeMessage, type MessageBus, type MessageData } from "../messaging/protocol";
 import "./splash.css";
@@ -78,14 +78,26 @@ function SplashScreen({ bus, isVisible, isIdle }: SplashScreenProps) {
   const percent: number | null = isIdle ? null : progressPercent;
   const shownStatus: string = isIdle ? IDLE_STATUS_TEXT : statusText;
   return (
-    <div className={isVisible ? "splash" : "splash splash-hidden"} id="xgameSplashScreen" aria-hidden={!isVisible}>
-      <div className="splash-status" role="progressbar" aria-valuemin={0} aria-valuemax={FULL_PERCENT}
-        aria-valuenow={percent ?? undefined} aria-valuetext={shownStatus}>
+    <div className={isVisible ? "splash splash-shown" : "splash splash-hidden"} id="xgameSplashScreen" aria-hidden={!isVisible}>
+      <img className="splash-logo-image" src={platformLogo} width={180} height={208} decoding="sync" alt={`${PLATFORM_NAME} logo`} />
+      {!isIdle && (
+        <div className="splash-spinner-frame">
+          <img className="splash-spinner" src={spinnerLogo} width={320} height={320} decoding="sync" alt="" />
+        </div>
+      )}
+      <div
+        className="splash-status"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={FULL_PERCENT}
+        aria-valuenow={percent ?? undefined}
+        aria-valuetext={shownStatus}
+      >
         <div className="splash-status-text">{shownStatus}</div>
         {!isIdle && (
           <div className="splash-progress">
-            {/* Scaled, never resized: a progress update re-lays out nothing. The key gives the determinate bar its own
-                element, so it does not transition in from the indeterminate slide's last position. */}
+            {/* scaled, never resized: a progress update re-lays out nothing. The key gives the determinate bar its own element,
+                so it does not transition in from the indeterminate slide's last position */}
             <div
               key={(percent == null) ? "indeterminate" : "determinate"}
               className={(percent == null) ? "splash-progress-fill splash-progress-indeterminate" : "splash-progress-fill"}
@@ -94,13 +106,6 @@ function SplashScreen({ bus, isVisible, isIdle }: SplashScreenProps) {
           </div>
         )}
       </div>
-      <img className="splash-logo-mark" src={platformLogo} alt={`${PLATFORM_NAME} logo`} />
-      {!isIdle && (
-        <div className="splash-spinner-box">
-          <div className="splash-spinner" />
-        </div>
-      )}
-      <div className="splash-platform">{PLATFORM_NAME}</div>
     </div>
   );
 }

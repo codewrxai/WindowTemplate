@@ -76,7 +76,7 @@ delegates). One subsection per system._
 
 ### Scenes (D16)
 
-- `src/config/scenes.ts`: with no settings, one entry for the project's own `game/index.html` (resolved against the
+- `src/config/scenes.ts`: with no settings, the starter scene and the project's own `game/index.html` (resolved against the
   app's base); `VITE_SCENE_BASE_URL` points at an external game page (its server sends
   `Cross-Origin-Resource-Policy: cross-origin`, and its page `Cross-Origin-Embedder-Policy: require-corp` or
   `credentialless`) and `VITE_SCENE_LIST` (`Label|url,...`, relative to the base) lists
@@ -122,6 +122,22 @@ relitigate settled choices. Append new entries; supersede rather than delete._
   `@codewrx/discord-game-server` were removed; multiplayer is the engine's own (plan `starter-game-server-setup`
   D5). The toolkit's game server and its Fusion-style networked sample belong to the BabylonJS, three.js and
   Phaser starters.
+
+- **Under Construction Home and shared loading screens (2026-12-22):** the six codewrx starters share one landing page and
+  one set of loading screens; only the logo and the starter scene differ.
+  - Home (`src/pages/Home.tsx`, `Home.css`) is the same page in all six: the centered platform logo and an "Under
+    Construction" link at the bottom that opens the starter scene. Its click handler is
+    the recipe for starting a game (`navigate('/play', …)`), written for this platform. Nothing else is on the page. A game
+    replaces it.
+  - `src/chrome/splash.css` is byte-identical in all six and styles both the preloader and the splash. Both draw
+    `src/assets/platform-logo.svg` with the `.splash-logo-image` rule (180 × 208 artwork, 150 px wide, centered), so the logo does not
+    move when the splash takes over. Change the logo's size or place only in that rule.
+  - `index.html` links `splash.css` and marks the /play page (`play-route`), so the page has the splash background before
+    React draws. The splash background is `--splash-background`; the viewer's CSS repeats its color.
+  - The overlay is below the splash (z-index 1002 and 9999).
+  - The starter scene is `public/samples/under-construction/`: a plain web page: a still picture of the scene with drifting dust on a canvas.
+    `src/config/underConstruction.ts` (the same file in all six) builds its URLs. `VITE_UNDER_CONSTRUCTION_URL`, the address of
+    a copy of that folder, replaces the local folder. README.md lists the headers such a host must send.
 
 ## Dependencies  _(current-state — replace/merge)_
 _Runtime and build dependencies with versions, and why each is here. Nothing new

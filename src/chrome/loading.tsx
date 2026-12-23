@@ -1,21 +1,21 @@
 import platformLogo from '../assets/platform-logo.svg';
+import spinnerLogo from '../assets/spinner.png';
+import './splash.css';
 
-/** The game platform's name, shown on the splash and Home. */
-export const PLATFORM_NAME: string = 'Generic';
+/** The game platform's name, shown on Home and in the logo's alternative text. */
+export const PLATFORM_NAME: string = 'Generic Engine';
 
 /**
- * The placeholder shown while the /play route's code downloads (the `Suspense` fallback): the platform mark on the splash
- * background. Static markup, no motion.
+ * The preloader: the `Suspense` fallback shown while the /play route's code downloads. It is the splash without its
+ * spinner and progress bar. The logo uses the splash's own class, so it stays exactly in place when the splash takes over.
  */
 export function DefaultGamePreloader() {
   return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: '#0e1117', display: 'grid', placeItems: 'center', zIndex: 10001 }}>
-      <div style={{ position: 'absolute', right: '18px', bottom: '12px', fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: '#e8edf5', opacity: 0.6, letterSpacing: '1.6px', textTransform: 'uppercase' }}>
-        {PLATFORM_NAME}
-      </div>
-      <img src={platformLogo} alt={`${PLATFORM_NAME} logo`} style={{ position: 'absolute', width: '132px' }} />
+    <div className="splash splash-preloader">
+      <img className="splash-logo-image" src={platformLogo} width={180} height={208} decoding="sync" alt={`${PLATFORM_NAME} logo`} />
+      <div className="splash-corner">Downloading ...</div>
     </div>
   );
 }
 
-export { platformLogo };
+export { platformLogo, spinnerLogo };

@@ -1,86 +1,81 @@
-/* The React splash over the game frame. Motion is CSS only: the spinner, the indeterminate slide and the fade. */
+/*
+ * The loading screens: the preloader (loading.tsx, while the /play code downloads) and the splash (splash.tsx, while the
+ * game loads). Both draw the logo with the same `.splash-logo-image` rule on the same background, so the logo does not
+ * move, resize or blink when the splash takes over. This file is identical in every codewrx starter; only the logo image
+ * differs. All motion is CSS: no frame loop.
+ */
+:root {
+  --splash-background: #2A2342; /* codewrx base purple */
+  --splash-accent: #E0684B; /* codewrx soft orange: spinner.png uses the same color */
+}
+
+/* The /play page before React has drawn anything (index.html sets the class), so no blank page shows first. */
+.play-route:has(#root:empty),
+.play-route:has(#root:empty) body {
+  background: var(--splash-background);
+}
+
 .splash {
   position: absolute;
   inset: 0;
   margin: 0;
   padding: 0;
   z-index: 9999;
-  display: grid;
-  place-items: center;
+  opacity: 0.995; /* Not 1: a canvas or frame the splash covers completely is never composited, and its first composite when the splash fades stalls the page for 200-1200 ms */
+  transition: opacity 1.5s ease;
   overflow: hidden;
   pointer-events: none;
-  font-family: var(--sans, system-ui, sans-serif);
-  color: #e8edf5;
-  background:
-    radial-gradient(ellipse at 50% 40%, rgba(79, 195, 247, 0.12), transparent 60%),
-    var(--platform-background, #0e1117);
-  opacity: 0.995; /* Not 1: a frame the splash covers completely is never composited, and its first composite on the fade can stall */
-  visibility: visible;
-  transition: opacity 0.6s ease, visibility 0s linear 0s;
+  font-family: Arial, sans-serif;
+  letter-spacing: 0.3px;
+  color: white;
+  background-color: var(--splash-background);
   will-change: opacity; /* Own compositor layer from the start, so the fade never re-layers the page */
 }
 
-/* Faded out, then hidden once the fade ends, so the frame below takes every click. */
+/* The preloader: fixed to the window, because the viewer that holds the splash is not mounted yet. */
+.splash.splash-preloader {
+  position: fixed;
+  z-index: 10001;
+}
+
+/* A splash that is shown again (a level change) covers the game at once instead of fading in. */
+.splash.splash-shown {
+  transition: none;
+}
+
+/* Faded out, then hidden, so everything below takes the clicks. */
 .splash.splash-hidden {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+  transition: opacity 1.5s ease, visibility 0s linear 1.5s;
 }
 
-.splash-logo-mark {
+/* The center logo, 180 x 208 artwork shown 150 px wide. The preloader and the splash both use exactly this rule. */
+.splash-logo-image {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 132px;
+  width: 150px;
+  height: auto;
   transform: translate(-50%, -50%);
 }
 
-.splash-spinner-box {
+.splash-spinner-frame {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 280px;
-  height: 280px;
+  width: 320px;
+  height: 320px;
   transform: translate(-50%, -50%);
 }
 
-/* A ring drawn once and turned by CSS: no image, no script. */
 .splash-spinner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 3px solid rgba(232, 237, 245, 0.08);
-  border-top-color: var(--platform-accent, #4fc3f7);
-  animation: spin1 0.9s infinite linear;
+  display: block;
+  width: 320px;
+  height: 320px;
+  animation: spin1 0.75s infinite linear;
   transform-origin: 50% 50%;
   will-change: transform; /* Own compositor layer from the first frame, so the spin never waits on the main thread */
-}
-
-.splash-status {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  margin-top: 170px;
-  transform: translateX(-50%);
-  width: min(320px, calc(100% - 32px));
-  font-size: 14px;
-  text-align: center;
-}
-
-.splash-status-text {
-  min-height: 18px;
-  margin-bottom: 10px;
-  letter-spacing: 0.3px;
-}
-
-.splash-platform {
-  position: absolute;
-  right: 18px;
-  bottom: 12px;
-  font-size: 12px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  opacity: 0.6;
 }
 
 @keyframes spin1 {
@@ -88,7 +83,37 @@
   100% { transform: rotate(360deg); }
 }
 
-/* Loading progress bar under the spinner. */
+/* The small line in the bottom right corner: "Downloading ..." in the preloader, loading details in the splash. */
+.splash-corner {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  z-index: 2;
+  font-size: 12px;
+  line-height: normal;
+  text-align: right;
+  opacity: 0.9;
+}
+
+/* The status line and the progress bar, under the spinner. */
+.splash-status {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: min(320px, calc(100% - 32px));
+  margin-top: 180px;
+  transform: translateX(-50%);
+  font-size: 14px;
+  line-height: normal;
+  text-align: center;
+}
+
+.splash-status-text {
+  min-height: 18px;
+  margin-bottom: 10px;
+}
+
 .splash-progress {
   position: relative;
   width: 100%;
@@ -103,7 +128,7 @@
   width: 100%;
   height: 100%;
   border-radius: 2px;
-  background-color: var(--platform-accent, #4fc3f7);
+  background-color: var(--splash-accent);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.25s ease-out;
@@ -121,5 +146,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-spinner, .splash-progress-indeterminate { animation: none; }
+  .splash, .splash.splash-hidden { transition-duration: 0.01s; transition-delay: 0s; }
+  .splash-progress-fill { transition: none; }
+  .splash-progress-indeterminate { animation: none; width: 100%; opacity: 0.4; }
 }

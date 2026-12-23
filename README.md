@@ -8,16 +8,33 @@ talks to the game through one message bus with the same API on every game platfo
 
 ```bash
 npm install
-npm run dev            # http://localhost:5173 — Play opens the sample game
+npm run dev            # http://localhost:5173 — Under Construction opens the starter scene
 npm run build          # type-check and build both pages into dist/
 npm run lint
 ```
 
+## The starter scene
+
+Home's **Under Construction** link opens the starter scene in `public/samples/under-construction/`: a plain web page: a still picture of the scene with drifting dust on a canvas.
+
+To load it from somewhere else, such as an S3 bucket, copy that folder there and set its address in `.env` (see
+`.env.example`), then restart the dev server or build again:
+
+```bash
+VITE_UNDER_CONSTRUCTION_URL=https://your-bucket.example.com/under-construction/
+```
+
+The scene runs in a frame, so the host must send `Cross-Origin-Resource-Policy: cross-origin` on every file and
+`Cross-Origin-Embedder-Policy: credentialless` on `index.html`; without them the browser blocks it. An S3 bucket cannot send
+these two headers by itself: put CloudFront in front of it with a response headers policy that adds them.
+
+To start your own game instead, change the `navigate('/play', …)` call in `src/pages/Home.tsx`.
+
 ## Where the game lives
 
 The game is a second page of this project: **`game/index.html`** with its entry **`game/main.ts`**. It is built by the
-same `npm run build` (to `dist/game/index.html`), served from the same origin as the app, and opened by Home's **Play**
-button. The shipped sample is a small plain-canvas game: move with the arrow keys or WASD, collect the stars.
+same `npm run build` (to `dist/game/index.html`), served from the same origin as the app, and listed as
+**Sample Game** in the overlay menu. The shipped sample is a small plain-canvas game: move with the arrow keys or WASD, collect the stars.
 
 To play a game served somewhere else instead, point the frame at it:
 
@@ -85,7 +102,7 @@ for 4 seconds, the splash lifts, the bus stays disconnected and one console warn
 ## Scenes and levels
 
 `src/config/scenes.ts` is the one place scenes are listed, as `{ id, label, url }`. With no settings it lists the
-project's own `game/index.html`. Home shows one button per scene and the overlay menu lists them.
+starter scene, then the project's own `game/index.html`. Home opens the first one and the overlay menu lists them all.
 
 Levels are optional. A scene URL may name a start level, `…/index.html?level=<LevelName>`; when the game asks for
 another level of the page it shows and the bridge is connected, the host posts `bridge:open-level { level }` and waits
@@ -138,7 +155,8 @@ never recreate a `server/` folder.
 | `src/window/globals.ts` | Engine-free `GameManager` |
 | `src/window/mount.tsx` | SSR-safe mount for other hosts |
 | `src/messaging/` | The bridge contract and the frame bus |
-| `src/config/scenes.ts` | The scene list |
+| `src/config/scenes.ts`, `underConstruction.ts` | The scene list, and where the starter scene loads from |
+| `public/samples/under-construction/` | The starter scene, a page that works on its own on any host |
 | `src/chrome/` | Splash, preloader, overlay |
 | `vite-engine-chunk-guard.ts` | Keeps engines and game libraries out of the host page |
 

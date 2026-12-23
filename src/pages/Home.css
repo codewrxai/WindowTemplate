@@ -8,11 +8,8 @@
 
 .splash-center {
   flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
+  display: grid;
+  place-items: center;
 }
 
 .splash-logo {
@@ -27,45 +24,17 @@
   }
 }
 
-
-
-/* The platform name under the mark. */
-.home-title {
-  margin: 0;
-  font-size: 22px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text-h);
+.splash-center a:hover .splash-logo {
+  transform: scale(1.04);
 }
 
-/* One button per listed scene (src/config/scenes.ts). */
-.home-scenes {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.home-scene-button {
-  font: inherit;
-  font-size: 16px;
-  padding: 8px 18px;
-  border-radius: 6px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: border-color 0.15s ease;
-}
-
-.home-scene-button:hover,
-.home-scene-button:focus-visible {
-  border-color: var(--accent-border);
-  outline: none;
-}
-
-.home-note {
-  margin: 0;
-  font-size: 13px;
-  opacity: 0.7;
+.splash-footer {
+  text-align: center;
+  padding-top: 24px;
+  a {
+    color: var(--text);
+    &:hover {
+      color: var(--accent);
+    }
+  }
 }

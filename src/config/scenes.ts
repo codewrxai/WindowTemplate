@@ -1,9 +1,12 @@
+import { underConstructionUrl } from "./underConstruction";
+
 /**
- * The one place scenes are listed. Home shows one button per scene, and the overlay menu lists them too.
+ * The one place scenes are listed. Home opens the first one, and the overlay menu lists them all.
  *
  * A scene is an HTML game page the game frame opens.
- * - With no settings, the list is the project's own game page, `game/index.html` (built by the same `npm run build` and
- *   served from this origin), so the template plays its sample game.
+ * - With no settings, the list is the Under Construction starter scene in `public/samples/under-construction/`
+ *   (`underConstruction.ts` says where it loads from), then the project's own game page, `game/index.html` (built by the
+ *   same `npm run build` and served from this origin), which ships with a small sample game.
  * - `VITE_SCENE_BASE_URL` points the frame at a game served elsewhere, for example `http://localhost:8080/index.html`.
  *   Its server must send `Cross-Origin-Resource-Policy: cross-origin` on every file and
  *   `Cross-Origin-Embedder-Policy: require-corp` (or `credentialless`) on the game page, so this cross-origin isolated
@@ -28,10 +31,16 @@ export interface SceneEntry {
 /** The project's own game page, relative to the app root. */
 const PROJECT_GAME_PAGE: string = "game/index.html";
 
-/** The label of the single scene button when no list is configured. */
+/** The label of a configured game page when no list names it. */
 const DEFAULT_SCENE_LABEL: string = "Play";
 
-/** The id of the single scene entry when no list is configured. */
+/** The scenes listed with no settings. Remove the first one once your game is in `game/`. */
+const PROJECT_SCENES: SceneEntry[] = [
+    { id: "under-construction", label: "Under Construction", url: underConstructionUrl("index.html") },
+    { id: "game", label: "Sample Game", url: PROJECT_GAME_PAGE },
+];
+
+/** The id of a configured game page when no list names it. */
 const DEFAULT_SCENE_ID: string = "game";
 
 /** Separates entries in `VITE_SCENE_LIST`. */
@@ -43,7 +52,7 @@ const SCENE_LIST_FIELD_SEPARATOR: string = "|";
 /** The configured external game page, or "" for the project's own `game/index.html`. */
 const configuredBaseUrl: string = (import.meta.env.VITE_SCENE_BASE_URL ?? "").trim();
 
-/** True when the scene buttons open the project's own game page (`game/index.html`). */
+/** True while no external game is configured, so the starter scene and the project's own game page are listed. */
 export const USES_PROJECT_GAME: boolean = configuredBaseUrl === "";
 
 /** The configured `VITE_SCENE_LIST`, or "" when unset. */
@@ -65,11 +74,11 @@ function parseSceneList(sceneList: string): SceneEntry[] {
 }
 
 /**
- * Chooses the listed scenes: the project's game page, the configured list, or the configured page alone.
+ * Chooses the listed scenes: the starter scene and the project's game page, the configured list, or the configured page alone.
  * @returns The scene entries for Home and the overlay menu.
  */
 function resolveScenes(): SceneEntry[] {
-    if (USES_PROJECT_GAME) return [{ id: DEFAULT_SCENE_ID, label: DEFAULT_SCENE_LABEL, url: PROJECT_GAME_PAGE }];
+    if (USES_PROJECT_GAME) return PROJECT_SCENES;
     const listedScenes: SceneEntry[] = configuredSceneList === "" ? [] : parseSceneList(configuredSceneList);
     if (listedScenes.length > 0) return listedScenes;
     return [{ id: DEFAULT_SCENE_ID, label: DEFAULT_SCENE_LABEL, url: configuredBaseUrl }];
