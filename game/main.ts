@@ -5,7 +5,7 @@
  * It shows how any HTML game joins the host page through the codewrx bridge (`public/codewrx-bridge.js`, included by
  * `game/index.html`): it starts the handshake, reports `progress()` while it sets up and `complete()` when it is
  * playable, posts `game:score` only when the score changes (a discrete event — per-frame values never cross the bridge),
- * answers the overlay's `demo:ping`, and lets go of the keyboard (and any pointer lock) while the host's menu is open.
+ * answers the overlay's `demo:ping`, stops on its `game:pause`, and lets go of the keyboard (and any pointer lock) while the host's menu is open.
  *
  * To bring a Phaser or PixiJS game instead, `npm install phaser` (or `pixi.js`), import it here and keep the bridge calls.
  */
@@ -29,6 +29,9 @@ const SCORE_MESSAGE: string = "game:score";
 
 /** The overlay's ping request; answered with `{ pong: true }`. */
 const PING_MESSAGE: string = "demo:ping";
+
+/** Posted by the overlay to pause or resume. Data: `{ paused: boolean }`. */
+const PAUSE_MESSAGE: string = "game:pause";
 
 /** Player speed, in CSS pixels per second. */
 const PLAYER_SPEED: number = 380;
@@ -129,7 +132,11 @@ class SampleGame {
     private fieldHeight: number = 0;
     /** Stars collected. */
     private score: number = 0;
-    /** True while the host's menu is open: the game ignores keys and stops moving. */
+    /** True while the overlay's Pause is on. */
+    private isPauseWanted: boolean = false;
+    /** True while the host's menu is open. */
+    private isMenuOpen: boolean = false;
+    /** True while either holds: the game ignores keys and stops moving. */
     private isPaused: boolean = false;
     /** The pending animation frame, or 0 when the loop is stopped. */
     private animationFrameId: number = 0;
@@ -176,12 +183,19 @@ class SampleGame {
         window.addEventListener("blur", () => this.heldKeys.clear());
         window.addEventListener("resize", () => this.resizeCanvas());
         this.canvas.addEventListener("pointerdown", () => this.takeFocus());
-        this.bridge?.onPointerLock((wanted: boolean) => this.setPaused(!wanted));
+        this.bridge?.onPointerLock((wanted: boolean) => {
+            this.isMenuOpen = !wanted;
+            this.setPaused(this.isPauseWanted || this.isMenuOpen);
+        });
+        this.bridge?.on(PAUSE_MESSAGE, (data: unknown) => {
+            this.isPauseWanted = (data as { paused?: boolean } | null)?.paused === true;
+            this.setPaused(this.isPauseWanted || this.isMenuOpen);
+        });
         this.bridge?.on(PING_MESSAGE, (_data: unknown, envelope: CodewrxMessageEnvelope) => this.bridge?.reply(envelope, { pong: true }));
     }
 
     /**
-     * Records a movement key going down or up. Ignored while the host's menu is open.
+     * Records a movement key going down or up. Ignored while the game is paused.
      * @param event The keyboard event.
      * @param isDown True on keydown.
      */
@@ -195,7 +209,7 @@ class SampleGame {
     }
 
     /**
-     * Pauses while the host's menu is open: keys are released and ignored and the loop stops. Resuming takes the keyboard
+     * Pauses while the overlay asks for it or the host's menu is open: keys are released and ignored and the loop stops. Resuming takes the keyboard
      * back and restarts the loop.
      * @param isPaused True to pause.
      */
@@ -213,7 +227,7 @@ class SampleGame {
         this.startLoop();
     }
 
-    /** Gives the canvas keyboard focus, unless the host's menu is open. */
+    /** Gives the canvas keyboard focus, unless the game is paused. */
     private takeFocus(): void {
         if (this.isPaused) return;
         this.canvas.focus({ preventScroll: true });

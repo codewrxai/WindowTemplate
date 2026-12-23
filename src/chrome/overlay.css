@@ -1,112 +1,109 @@
-/* The React overlay: transparent and click-through, except its own controls. */
-.overlay, #overlay {
+/* The React overlay: the same file in every codewrx starter. Transparent and click-through, except its own controls. */
+.overlay, #overlay, #my-overlay {
   position: absolute;
   inset: 0;
   margin: 0;
   padding: 0;
-  z-index: 1002; /* Over the game frame, under the splash */
+  z-index: 1002; /* Over the game, under the splash */
   overflow: hidden;
   pointer-events: none;
   background-color: transparent;
   font-family: var(--sans, system-ui, sans-serif);
 }
 
-.overlay-bar {
+/* The platform's name in the top right corner. A game replaces it with its own title. */
+.overlay-title {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  top: 0;
+  right: 0;
+  padding: 5px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
-.overlay-button, .overlay-menu-item {
+/* The controls in the top left corner: the buttons in a row, and the ping's answer below them. */
+.overlay-panel {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.overlay-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.overlay-button {
   pointer-events: auto;
   font: inherit;
-  font-size: 14px;
-  padding: 6px 14px;
+  padding: 6px 12px;
   border-radius: 6px;
-  color: #e8edf5;
-  background: rgba(14, 17, 23, 0.72);
-  border: 1px solid rgba(79, 195, 247, 0.55);
+  border: 1px solid rgba(90, 209, 179, 0.6);
+  color: #eafff8;
+  background-color: rgba(18, 23, 33, 0.78);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.overlay-button:hover, .overlay-menu-item:hover {
-  background: rgba(79, 195, 247, 0.22);
-  border-color: #4fc3f7;
+.overlay-button:hover:not(:disabled) {
+  border-color: #5AD1B3;
+  background-color: rgba(18, 23, 33, 0.92);
 }
 
-.overlay-button:focus-visible, .overlay-menu-item:focus-visible {
-  outline: 2px solid #4fc3f7;
+.overlay-button:focus-visible {
+  outline: 2px solid #5AD1B3;
   outline-offset: 2px;
 }
 
-.overlay-score {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-size: 13px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: rgba(232, 237, 245, 0.7);
-  background: rgba(14, 17, 23, 0.72);
-  border: 1px solid rgba(79, 195, 247, 0.35);
+.overlay-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
 }
 
-.overlay-score-value {
-  margin-left: 6px;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: #4fc3f7;
-  font-variant-numeric: tabular-nums;
+/* Wide enough for "Resume", so the other buttons stay in place when the label changes. */
+.overlay-button-pause {
+  min-width: 80px;
 }
 
 .overlay-answer {
-  font-size: 13px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  color: #0e1117;
-  background: #4fc3f7;
+  color: #eafff8;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
-.overlay-menu {
-  pointer-events: auto;
+.overlay-answer-failed {
+  color: #ffb4a8;
+}
+
+/* The game's score, below the title. Updated only when the game posts `game:score`. */
+.overlay-score {
   position: absolute;
-  top: 58px;
-  right: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 200px;
-  padding: 12px;
-  border-radius: 10px;
-  background: rgba(14, 17, 23, 0.88);
-  border: 1px solid rgba(79, 195, 247, 0.35);
-  animation: overlay-menu-in 0.16s ease-out;
+  top: 43px;
+  right: 5px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #eafff8;
+  background-color: rgba(18, 23, 33, 0.78);
+  border: 1px solid rgba(90, 209, 179, 0.6);
 }
 
-.overlay-menu-title {
-  font-size: 11px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: rgba(232, 237, 245, 0.6);
-  margin-bottom: 2px;
+.overlay-score-value {
+  font-weight: 700;
+  color: #ffd166;
+  font-variant-numeric: tabular-nums;
 }
 
-.overlay-menu-item {
-  text-align: left;
-}
-
-.overlay-menu-home {
-  margin-top: 6px;
-}
-
-@keyframes overlay-menu-in {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: none; }
+/* On a narrow phone the title makes room for the buttons. */
+@media (max-width: 420px) {
+  .overlay-title {
+    font-size: 18px;
+  }
 }

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 208" width="180" height="208">
-  <title>Generic Engine starter</title>
-  <polygon points="90,0 180,52 180,156 90,208 0,156 0,52" fill="#8a3aa6"/>
-  <polygon points="90,0 180,52 90,104 0,52" fill="#e58be0"/>
-  <polygon points="90,104 180,52 180,156 90,208" fill="#9d47ba"/>
-  <polygon points="27.65,68 90,32 152.35,68 133.3,79 90,54 46.7,79" fill="#ffffff"/>
-  <polygon points="27.65,68 46.7,79 46.7,129 90,154 90,176 27.65,140" fill="#d5d2c9"/>
-  <polygon points="152.35,68 133.3,79 133.3,129 90,154 90,176 152.35,140" fill="#dfddd7"/>
-  <polygon points="90,54 133.3,79 133.3,129 90,154 46.7,129 46.7,79" fill="#5d2275"/>
-  <polygon points="72.7,74 124.7,104 72.7,104" fill="#ffffff"/>
-  <polygon points="72.7,104 124.7,104 72.7,134" fill="#dfddd7"/>
+  <title>HTML5 starter</title>
+  <!-- The 5 is from the HTML5 Logo by W3C, https://www.w3.org/html/logo/, Creative Commons Attribution 3.0, adapted -->
+  <polygon points="0,52 90,104 90,208 0,156" fill="#bf4420"/>
+  <polygon points="90,104 180,52 180,156 90,208" fill="#e25a30"/>
+  <polygon points="90,0 180,52 90,104 0,52" fill="#ff9a68"/>
+  <polygon points="90,20.8 162,62.4 162,145.6 90,187.2 18,145.6 18,62.4" fill="#ffffff"/>
+  <polygon points="90,104 90,187.2 18,145.6 18,62.4" fill="#d5d2c9"/>
+  <polygon points="90,104 162,62.4 162,145.6 90,187.2" fill="#e6e4dd"/>
+  <polygon points="90,34.32 150.3,69.16 150.3,138.84 90,173.68 29.7,138.84 29.7,69.16" fill="#0C2B52"/>
+  <g transform="translate(90 104) scale(0.245) translate(-255.5 -254)"><path d="M256,208L181,208 176,150 256,150 256,94 114,94 115,109 129,265 256,265zM256,355L192,338 188,293 132,293 139,382 256,414z" fill="#d5d2c9"/><path d="M255,208L255,265 325,265 318,338 255,355 255,414 371,382 372,372 385,223 387,208zM255,94L255,150 392,150 393,138 396,109 397,94z" fill="#ffffff"/></g>
 </svg>

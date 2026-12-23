@@ -8,7 +8,7 @@
   overflow: hidden;
   border: none;
   outline: none;
-  background-color: #2A2342; /* The splash background */
+  background-color: var(--splash-background); /* chrome/splash-colors.css, so nothing flashes when the splash lifts */
   contain: layout style paint; /* Isolates layout, style and paint from the rest of the page */
   isolation: isolate; /* Own stacking context, so the frame, splash and overlay layer only against each other */
 }
@@ -23,7 +23,7 @@
   overflow: hidden;
   border: none;
   outline: none;
-  background-color: #2A2342; /* The splash background */
+  background-color: var(--splash-background); /* chrome/splash-colors.css, so nothing flashes when the splash lifts */
   contain: layout style paint;
   isolation: isolate;
 }

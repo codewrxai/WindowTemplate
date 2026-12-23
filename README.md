@@ -8,14 +8,14 @@ talks to the game through one message bus with the same API on every game platfo
 
 ```bash
 npm install
-npm run dev            # http://localhost:5173 — Under Construction opens the starter scene
+npm run dev            # http://localhost:5173 — PLAY opens the starter scene
 npm run build          # type-check and build both pages into dist/
 npm run lint
 ```
 
 ## The starter scene
 
-Home's **Under Construction** link opens the starter scene in `public/samples/under-construction/`: a plain web page: a still picture of the scene with drifting dust on a canvas.
+Home's **PLAY** button opens the starter scene in `public/samples/under-construction/`: a plain web page: a still picture of the scene with drifting dust on a canvas.
 
 To load it from somewhere else, such as an S3 bucket, copy that folder there and set its address in `.env` (see
 `.env.example`), then restart the dev server or build again:
@@ -33,8 +33,9 @@ To start your own game instead, change the `navigate('/play', …)` call in `src
 ## Where the game lives
 
 The game is a second page of this project: **`game/index.html`** with its entry **`game/main.ts`**. It is built by the
-same `npm run build` (to `dist/game/index.html`), served from the same origin as the app, and listed as
-**Sample Game** in the overlay menu. The shipped sample is a small plain-canvas game: move with the arrow keys or WASD, collect the stars.
+same `npm run build` (to `dist/game/index.html`), served from the same origin as the app, and listed
+second in `src/config/scenes.ts`. In development, open it at `/play?scene=/game/index.html`; to make Home start it, remove the first
+entry of `PROJECT_SCENES`. The shipped sample is a small plain-canvas game: move with the arrow keys or WASD, collect the stars.
 
 To play a game served somewhere else instead, point the frame at it:
 
@@ -102,7 +103,8 @@ for 4 seconds, the splash lifts, the bus stays disconnected and one console warn
 ## Scenes and levels
 
 `src/config/scenes.ts` is the one place scenes are listed, as `{ id, label, url }`. With no settings it lists the
-starter scene, then the project's own `game/index.html`. Home opens the first one and the overlay menu lists them all.
+starter scene, then the project's own `game/index.html`. Home opens the first one. To offer the
+others, call `GameManager.RequestScene(sceneUrlOf(entry))` from a menu of your own.
 
 Levels are optional. A scene URL may name a start level, `…/index.html?level=<LevelName>`; when the game asks for
 another level of the page it shows and the bridge is connected, the host posts `bridge:open-level { level }` and waits
@@ -127,8 +129,9 @@ const reply = await GameManager.EventBus.Request("demo:ping");
 - Per-frame values never cross the bridge: the game draws its own in-game HUD; React draws menus, overlays and discrete
   readouts such as the score.
 
-The overlay (`src/chrome/overlay.tsx`) shows the score from `game:score`; **Ping** sends the `demo:ping` request and shows
-the answer; the **Menu** posts `bridge:pointer-lock { wanted: false }` while it is open, so the game lets go of the
+The overlay (`src/chrome/overlay.tsx`) shows the score from `game:score`; **Pause** posts `game:pause` `{ paused }`, which
+your game answers by stopping its loop (both samples do); **Ping** sends the `demo:ping` request and shows
+the answer. A menu of your own should post `bridge:pointer-lock { wanted: false }` while it is open, so the game lets go of the
 pointer and the keyboard, and `{ wanted: true }` when it closes.
 
 ## Multiplayer

@@ -1,7 +1,7 @@
 import { underConstructionUrl } from "./underConstruction";
 
 /**
- * The one place scenes are listed. Home opens the first one, and the overlay menu lists them all.
+ * The one place scenes are listed. Home opens the first one; `GameManager.RequestScene(sceneUrlOf(entry))` opens another.
  *
  * A scene is an HTML game page the game frame opens.
  * - With no settings, the list is the Under Construction starter scene in `public/samples/under-construction/`
@@ -18,11 +18,11 @@ import { underConstructionUrl } from "./underConstruction";
  * the frame.
  */
 
-/** One scene button. */
+/** One scene. */
 export interface SceneEntry {
     /** A stable key for the entry, for example `"game"`. */
     id: string;
-    /** The button label, for example `"Play"`. */
+    /** The scene's display name, for example `"Play"`. */
     label: string;
     /** The game page's URL, absolute or relative to the app root. */
     url: string;
@@ -75,7 +75,7 @@ function parseSceneList(sceneList: string): SceneEntry[] {
 
 /**
  * Chooses the listed scenes: the starter scene and the project's game page, the configured list, or the configured page alone.
- * @returns The scene entries for Home and the overlay menu.
+ * @returns The scene entries.
  */
 function resolveScenes(): SceneEntry[] {
     if (USES_PROJECT_GAME) return PROJECT_SCENES;

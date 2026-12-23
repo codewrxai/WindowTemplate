@@ -1,0 +1,7 @@
+/*
+ * The loading screens' background: the one part of their look that differs per platform, chosen to suit the platform's
+ * logo. The preloader, the splash and the blank /play page before React starts all use it.
+ */
+:root {
+  --splash-background: #0C2B52; /* navy blue, behind the orange HTML5 logo */
+}
